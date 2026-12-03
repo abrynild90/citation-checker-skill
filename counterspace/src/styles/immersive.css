@@ -1,0 +1,59 @@
+/* ============================================================================
+   immersive.css: loaded last. One deep-space backdrop behind the whole page in the dark theme (sky.js), bands that let it show through, larger chapter
+   titles, and the scene stage: one 3D scene shown full width above the strip. The light page keeps its own opaque bands and hides the sky.
+   ============================================================================ */
+:root{--band-scenes:transparent;--band-tint:rgba(16,25,50,.38);--band-foot:rgba(4,7,16,.72);--sky-show:block;--chapter-gap:128px}
+@media (max-width:759px){:root{--chapter-gap:72px}}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--band-scenes:var(--hero-bg);--band-tint:var(--bg-2);--band-foot:var(--bg-2);--sky-show:none}}
+:root[data-theme="light"]{--band-scenes:var(--hero-bg);--band-tint:var(--bg-2);--band-foot:var(--bg-2);--sky-show:none}
+
+/* the sky: a faint galactic glow fixed to the window, and two star layers that drift at different rates as the page scrolls */
+#sky{display:var(--sky-show);position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:radial-gradient(70% 55% at 82% 18%,rgba(70,110,200,.13),transparent 70%),radial-gradient(60% 50% at 10% 85%,rgba(120,80,170,.08),transparent 70%)}
+#sky>i{position:absolute;left:0;right:0;top:0;background-repeat:repeat;will-change:transform}
+@media (forced-colors:active){#sky{display:none}}
+
+/* bands that let the sky through in the dark theme */
+.scenes{background:var(--band-scenes);overflow-x:clip}
+.pat-open{background:var(--band-tint)}
+.site-foot{background:var(--band-foot)}
+
+/* chapter titles at a size that opens each chapter like a new scene */
+main .chapter-head>h2{font-size:clamp(36px,4.6vw,64px);line-height:1.06;letter-spacing:-.02em}
+main .chapter-head.sub>h3{font-size:clamp(24px,2.2vw,30px);line-height:1.18}
+.pb-line{font-size:clamp(36px,4.8vw,68px)}
+
+/* the scene stage: full width, the picture behind, the words at the left edge of the column */
+.scene-stage{position:relative;isolation:isolate;display:grid;align-items:end;min-height:clamp(440px,46vw,780px);margin:var(--s-5) calc(50% - 50vw) var(--s-6);
+  border-block:1px solid var(--hero-line);background:var(--hero-bg);overflow:hidden}
+.ss-pics{position:absolute;inset:0;z-index:-1}
+.ss-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;opacity:0;transform:scale(1.02);
+  transition:opacity 700ms var(--ease),transform 1400ms var(--ease)}
+.ss-img.on{opacity:1;transform:none}
+.ss-pics::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(5,8,19,.94) 0%,rgba(5,8,19,.72) 28%,rgba(5,8,19,0) 60%),linear-gradient(0deg,rgba(5,8,19,.8) 0%,rgba(5,8,19,0) 38%)}
+.ss-copy{width:100%;max-width:var(--container);margin:0 auto;padding:var(--s-7) var(--gutter) clamp(36px,5vw,76px);color:var(--hero-text)}
+.ss-copy>*{max-width:min(40ch,46%)}
+.ss-title{margin:0 0 var(--s-3);font:500 clamp(34px,4.2vw,60px)/1.04 var(--serif);letter-spacing:-.018em;text-wrap:balance;color:#fff}
+.ss-fact{margin:0 0 var(--s-5);font:400 clamp(16px,1.25vw,19px)/1.55 var(--serif);color:var(--hero-muted);text-wrap:pretty}
+.ss-year{font:600 .92em/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--hero-text)}
+.ss-play{min-height:52px;padding-inline:22px 26px;font-size:17px}
+.ss-play .ico{width:18px;height:18px;margin-right:10px}
+@media (max-width:759px){
+  .scene-stage{display:block;min-height:0;margin-inline:calc(-1 * var(--gutter))}
+  .ss-pics{position:relative;z-index:auto;aspect-ratio:16 / 9}
+  .ss-pics::after{background:linear-gradient(0deg,var(--hero-bg) 0,rgba(5,8,19,0) 42%)}
+  .ss-copy{padding:var(--s-2) var(--gutter) var(--s-5)}
+  .ss-copy>*{max-width:none}
+  .ss-play{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.ss-img{transition:none;transform:none}}
+
+/* the scenes chapter: title, then the stage, then the strip with its own controls */
+.scenes{padding-top:var(--s-8)}
+.scenes .scenes-head{margin-bottom:0}
+.scenes .scenes-tools{margin:0 0 var(--s-3)}
+.scene-stage{min-height:clamp(420px,40vw,700px)}
+
+/* "What the pattern shows": the large sentence is what the reader sees first; the chapter's name stays in the outline, the rail and for screen readers */
+.pat-head{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}

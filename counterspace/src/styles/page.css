@@ -268,8 +268,6 @@ header.top::before{content:"";position:absolute;inset:0 0 auto 0;height:min(100%
 .key-items{display:flex;flex-wrap:wrap;gap:0 1.5em;max-width:none}
 .key-items>span{text-wrap:balance}
 .key-items>.key-note{flex-basis:100%}
-.q-explanation{margin-top:12px;font:400 14px/1.6 var(--sans)}
-.q-explanation summary{cursor:pointer;font-weight:500;color:var(--text);padding:6px 0}
 
 /* Chapter jumps stay within reach after the opening wherever the rail does not show (below 1360 px): a full-width bar on a phone, a small floating pill
    at the lower right on tablets and laptops (it covers only its own corner, so the charts keep their width). */
@@ -337,7 +335,6 @@ header.top::before{content:"";position:absolute;inset:0 0 auto 0;height:min(100%
 ul.legend li.kgroup{max-width:72ch}
 #methodBody :is(p,li):not(details details *):not(.st-list li){max-width:60ch}
 .ref-band :is(p,li):not(.kgroup):not(.st-list li):not(.pat-big *){max-width:60ch}
-.q-out,.q-sumreal,.q-sum>*{max-width:62ch} /* quiz answers and the summary keep a readable line length */
 
 /* chapter-C notes: two columns of the reading measure, flush left, so the pair reads as one block; the sub-chapter lede fills its column at a size that keeps ~70 characters a line */
 @media (min-width:1100px){#chartC .callout-row{grid-template-columns:repeat(2,minmax(0,60ch));justify-content:start}}

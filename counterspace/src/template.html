@@ -82,15 +82,14 @@
         <div id="hdLinks"></div>
         <p class="hd-line" id="hdLine"></p>
         <p class="hd-next">
-          <a class="btn primary" href="#quizBand" id="hdQuiz">Test yourself: which came first?</a>
-          <a class="btn" href="#timeline" id="hdTimeline">See the full timeline</a>
+          <a class="btn primary" href="#timeline" id="hdTimeline">See the full timeline</a>
           <button class="btn quiet" id="hdAgain" type="button"><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg>Draw them on the picture again</button></p>
       </section>
       <div class="hero-actions" id="start" role="group" aria-label="Where to start">
         <a class="btn primary" id="heroGo" href="#timeline">See the timeline</a>
         <button class="btn" id="tourBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Take the 3D tour</button>
         <p class="hero-seen" id="heroSeen" aria-live="polite" hidden></p>
-        <nav class="hero-jumps" aria-label="Start exploring"><span class="hj-lab">Or go to</span><a href="#scenes">3D scenes</a><a href="#pattern">The pattern</a><a href="#quizBand">Test yourself</a><a href="#sources">Sources</a></nav>
+        <nav class="hero-jumps" aria-label="Start exploring"><span class="hj-lab">Or go to</span><a href="#scenes">3D scenes</a><a href="#pattern">The pattern</a><a href="#sources">Sources</a></nav>
       </div>
     </div>
   </section>
@@ -101,16 +100,24 @@
   <div class="wrap">
     <header class="chapter-head scenes-head">
       <h2 data-avoid id="hScenes">Thirteen events, up close</h2>
-      <p data-avoid class="lede">Each 3D scene takes under a minute and tells one story from the charts below, with its source. Browse the pictures, or choose any of the thirteen events from the list.</p>
-      <div class="tools scenes-tools">
-        <label class="scene-choose">All events <select id="sceneChoose" aria-label="Choose a 3D event"><option value="">Choose an event…</option></select></label>
-        <span class="strip-nav" role="group" aria-label="Move along the scenes">
-          <span class="pstrip-count" id="stripCount" aria-hidden="true"></span>
-          <button class="btn icon" id="stripPrev" type="button" aria-label="Show earlier scenes" disabled><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
-          <button class="btn icon" id="stripNext" type="button" aria-label="Show more scenes"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
-        </span>
-      </div>
+      <p data-avoid class="lede">The contest over orbit, rebuilt in 3D, one moment at a time.</p>
     </header>
+    <div class="scene-stage" id="sceneStage">
+      <div class="ss-pics" aria-hidden="true"><img class="ss-img on" alt="" width="1920" height="1080" decoding="async"><img class="ss-img" alt="" width="1920" height="1080" decoding="async"></div>
+      <div class="ss-copy">
+        <p class="ss-title" id="ssTitle"></p>
+        <p class="ss-fact"><span class="ss-year" id="ssYear"></span> <span id="ssFact"></span></p>
+        <button class="btn primary ss-play" id="ssPlay" type="button"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Play this scene</span></button>
+      </div>
+    </div>
+      <div class="tools scenes-tools">
+      <label class="scene-choose">All events <select id="sceneChoose" aria-label="Choose a 3D event"><option value="">Choose an event…</option></select></label>
+      <span class="strip-nav" role="group" aria-label="Move along the scenes">
+        <span class="pstrip-count" id="stripCount" aria-hidden="true"></span>
+        <button class="btn icon" id="stripPrev" type="button" aria-label="Show earlier scenes" disabled><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+        <button class="btn icon" id="stripNext" type="button" aria-label="Show more scenes"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+      </span>
+    </div>
     <div class="posters-frame">
       <ol class="posters" id="posterGrid"></ol>
       <button class="pstrip-arrow prev" id="pstripPrev" type="button" tabindex="-1" aria-hidden="true" disabled><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
@@ -123,7 +130,7 @@
   <div class="wrap law-intro" id="law">
     <header class="chapter-head" id="lawHead">
       <h2 data-avoid id="hLaw">Law and weapons on one timeline</h2>
-      <p data-avoid class="lede">Each symbol is a treaty, resolution, pledge or expert manual about weapons in space, set on its year. Every anti-satellite test sits below, on the same years. The strip follows you down.</p>
+      <p data-avoid class="lede">Every treaty, resolution and expert manual on its year, with the anti-satellite tests on the same years below.</p>
 
       <p data-avoid class="takeaway" id="tkLaw"></p>
       <label class="law-choose">Find a law or policy <select id="legalChoose"><option value="">Choose one of the 19 items…</option></select></label>
@@ -146,19 +153,17 @@
   <div class="wrap law-detail">
     <details class="table only-phone" id="legalPhone"><summary>All 19 law and policy items, in date order</summary><ul class="legal-list" id="legalList"></ul></details>
       <div class="dl-group law-tools">
-    <div class="zoom-ctl"><button class="btn small" id="zoomBtn" type="button" aria-expanded="false" aria-controls="legalZoomWrap"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg><span>Zoom in on 2021–2026</span></button><span class="zoom-note">The shaded years are crowded. The zoom names every item in them.</span></div>
+    <div class="zoom-ctl"><button class="btn small" id="zoomBtn" type="button" aria-expanded="false" aria-controls="legalZoomWrap"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg><span>Zoom in on 2021–2026</span></button></div>
     <div class="zoom-wrap" id="legalZoomWrap"><div class="zoom-in">
     <div class="legal-link" id="legalLink" aria-hidden="true"></div>
     <div class="legal-zoom" id="legalZoomBox">
-      <div data-avoid class="zoom-head"><h3 id="zoomTitle">Zoom: 2021 to 2026</h3><p>The shaded window above, enlarged so every item can show its full name; select a symbol for its details
-        and citation.</p></div>
+      <div data-avoid class="zoom-head"><h3 id="zoomTitle">Zoom: 2021 to 2026</h3></div>
       <div id="legalZoom"></div>
     </div>
     </div></div>
       <details class="table refold" id="legalKey"><summary>Key, data table and download</summary>
         <div class="rf-body">
-          <div class="rf-sec"><h4 class="sub-h">How to read this chart</h4><ul data-avoid class="legend" id="legendLegal" aria-label="Key to the law and policy timeline"></ul>
-            <p data-avoid class="words-line in-fold"><b>Words on this page:</b> <abbr title="Global navigation satellite system">GNSS</abbr> means satellite navigation such as GPS. ICAO is the International Civil Aviation Organization, the United Nations agency for flight. DA-ASAT means direct-ascent anti-satellite, a missile launched from Earth to hit a satellite. PAROS stands for the prevention of an arms race in outer space.</p></div>
+          <div class="rf-sec"><h4 class="sub-h">How to read this chart</h4><ul data-avoid class="legend" id="legendLegal" aria-label="Key to the law and policy timeline"></ul></div>
           <div class="rf-sec"><h4 class="sub-h">Abbreviations</h4><dl class="glossary" id="glossaryLegal"></dl></div>
           <div class="rf-sec"><h4 class="sub-h">The data behind this chart</h4><div class="tscroll" id="tableLegal"></div></div>
           <div class="dl-row"><button class="btn small" data-export="legal" type="button"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download chart</button></div>
@@ -170,7 +175,7 @@
     <section class="chart chart-first" id="chartA" aria-labelledby="hA">
       <header class="chapter-head sub">
         <h3 data-avoid id="hA">How high the tests went, and the debris they left</h3>
-        <p data-avoid class="lede">Each point is one test of a weapon that can reach satellites, set by year and by height. Bubble size shows how much debris the destructive tests created.</p>
+        <p data-avoid class="lede">Every anti-satellite test, by year and height. Bubble size is the debris it left.</p>
         <p data-avoid class="takeaway" id="tkA"></p>
         <div class="tools"><button class="btn small phone-only-btn" id="aZoom" aria-pressed="false" type="button"></button></div>
       </header>
@@ -204,18 +209,14 @@
   <section class="pattern" id="pattern" aria-labelledby="hPattern">
     <div class="pat-open">
     <div class="wrap">
-      <header class="chapter-head">
+      <header class="chapter-head pat-head">
         <h2 data-avoid id="hPattern">What the pattern shows</h2>
-        <p data-avoid class="lede">First, the order that every linked attack and law share. Then four findings from our records, each opening the chart that shows it.</p>
       </header>
       <div class="pat-big" id="patBig" hidden>
         <p class="pb-line">In every pair, the law came second: <span class="pb-num" id="pbNum"></span></p>
         <div class="pb-track" id="pbTrack" aria-hidden="true"></div>
         <div class="pb-notes">
         <p class="pb-note" id="pbNote"></p>
-        <p class="pb-eg">One example: the Limited Test Ban Treaty was signed 13 months after Starfish Prime, a US nuclear test in space. That sequence alone does not show that the test caused the
-          agreement; the US State Department’s Office of the Historian points to the Cuban Missile Crisis and concern about radioactive fallout. <a href="https://history.state.gov/milestones/1961-1968/limited-ban"
-          target="_blank" rel="noopener">Read the historical context<span class="sr"> (opens in a new tab)</span></a></p>
         </div>
       </div>
     </div>
@@ -226,13 +227,9 @@
         <section class="chart xpanel" id="chartC" role="tabpanel" aria-labelledby="xct-chartC" tabindex="-1">
           <header class="chapter-head sub">
             <h3 data-avoid id="hC">Attacks that leave satellites in orbit</h3>
-            <p data-avoid class="lede">Each bar is a campaign of jamming, lasers or hacking, and the satellites it targets stay in orbit. A dot is a single event. An arrow means the campaign is still going.</p>
+            <p data-avoid class="lede">Jamming, lasers and hacking: campaigns that leave their targets in orbit.</p>
           </header>
           <p data-avoid class="takeaway" id="tkC"></p>
-          <div class="callout-row">
-          <p data-avoid class="callout">The rules that govern these operations are soft law (expert manuals that are not binding) or carry military exemptions, such as
-            Article 48 of the Constitution of the International Telecommunication Union (ITU), the United Nations agency for radio and telecommunications.</p>
-          </div>
           <p class="chart-key-inline key-items"><span>Solid fill: attributed by governments or an international body</span> <span>Outline: researchers or analysts</span> <span>Dashed: alleged, unconfirmed</span> <span class="key-note">Select an entry for its source.</span></p>
           <div class="tools chart-tools">
             <span class="seg" role="group" aria-label="Years shown in the jamming, laser and cyber chart" aria-describedby="noteC">
@@ -255,7 +252,7 @@
         <section class="chart xpanel" id="chartR" role="tabpanel" aria-labelledby="xct-chartR" tabindex="-1">
           <header class="chapter-head sub">
             <h3 data-avoid id="hR">Satellites that fly close to other satellites</h3>
-            <p data-avoid class="lede">Each shape is one close approach (also called a rendezvous or proximity operation, RPO) between a satellite and another object in orbit, set at its start date. Arrows show those still going.</p>
+            <p data-avoid class="lede">Satellites that move in close to other objects in orbit, by start date.</p>
           </header>
           <p data-avoid class="takeaway" id="tkR"></p>
           <div class="note-line" id="noteR0"><p data-avoid><b>A close approach is not an attack.</b> Most are inspections, servicing missions or technology tests.</p>
@@ -283,7 +280,7 @@
         <section class="chart xpanel" id="chartB" role="tabpanel" aria-labelledby="xct-chartB" tabindex="-1">
           <header class="chapter-head sub">
             <h3 data-avoid id="hB">Which states can do what, decade by decade</h3>
-            <p data-avoid class="lede">Each bar counts the capabilities states had to attack or interfere with satellites in one decade. Only the 2020s bar rests on the Secure World Foundation’s (SWF) own assessment. Earlier decades are reconstructed.</p>
+            <p data-avoid class="lede">What states could do against satellites, decade by decade. Only the 2020s rest on the Secure World Foundation’s (SWF) own assessment; earlier decades are reconstructed.</p>
           </header>
           <p data-avoid class="takeaway" id="tkB"></p>
           <p data-avoid class="note block" id="noteB" aria-live="polite"></p>
@@ -345,16 +342,6 @@
   </section>
 </div>
 
-<section class="quiz-band" id="quizBand" aria-labelledby="hQuiz">
-  <div class="wrap">
-    <header class="chapter-head quiz-head">
-      <h2 data-avoid id="hQuiz">Test yourself: which came first?</h2>
-      <p data-avoid class="lede">Four questions on the pairs the charts above lay out. Choose an answer to see the dates and the time between them.</p>
-    </header>
-    <div id="quiz"></div>
-  </div>
-</section>
-
 <section class="sources folded ref-band" id="sources" aria-labelledby="hS">
   <div class="wrap">
     <div class="ref-sub src-head">
@@ -394,7 +381,6 @@
     <li data-ch="timeline"><a href="#timeline" title="Law and weapons timeline" aria-label="Law and weapons timeline"><span class="r-lab">Law and weapons timeline</span></a></li>
     <li data-ch="pattern"><a href="#pattern" title="What the pattern shows" aria-label="What the pattern shows"><span class="r-lab">What the pattern shows</span></a></li>
     <li data-ch="explore"><a href="#explore" title="Explore the data" aria-label="Explore the data"><span class="r-lab">Explore the data</span></a></li>
-    <li data-ch="quiz"><a href="#quizBand" title="Test yourself" aria-label="Test yourself"><span class="r-lab">Test yourself</span></a></li>
     <li data-ch="src"><a href="#sources" title="Sources and method" aria-label="Sources and method"><span class="r-lab">Sources and method</span></a></li>
   </ul>
 </nav>
@@ -405,7 +391,7 @@
     <div class="foot-cols">
       <section aria-labelledby="fAbout">
         <h2 id="fAbout">About this page</h2>
-        <p>Counterspace Timeline is a companion to <i>Space Security Law: Governance Beyond the Atmosphere</i> by Aaron Brynildson. It is intended for teaching.</p>
+        <p>Counterspace Timeline is a companion to <i>Space Security Law: Governance Beyond the Atmosphere</i> by Aaron Brynildson.</p>
         <p>No data is stored in your browser.</p>
       </section>
       <section aria-labelledby="fData">

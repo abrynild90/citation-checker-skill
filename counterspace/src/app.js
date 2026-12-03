@@ -99,7 +99,6 @@ document.getElementById('asof').innerHTML =
   // One short count under each name; the full sentence is the link's description.
   const text = {
     scenes: `${SCENES.length} scenes`,
-    quiz: 'four questions',
     timeline: `${LEGAL.length} laws, ${KIN.length} tests`,
     pattern: 'four findings',
     explore: 'four more charts',
@@ -107,7 +106,6 @@ document.getElementById('asof').innerHTML =
   };
   const long = {
     scenes: `${SCENES.length} short scenes, one for each key event on the charts, each with its story and its source.`,
-    quiz: 'Four quick guesses about real pairs: which came first, and which waited longer for the law.',
     timeline:
       `The legal and policy record, ${LEGAL.length} items from ${first(LEGAL, 'start')} to ${last(LEGAL, 'start')}, over ${KIN.length} tests of weapons meant to destroy satellites ` +
       `between ${first(KIN, 'date')} and ${last(KIN, 'date')}${nuclearText}; ${destroyed.length} destroyed a satellite${allLEO ? ', all in low Earth orbit' : ''}, the last in ${fmtMonthYear(parse(LAST_DA))}.`,

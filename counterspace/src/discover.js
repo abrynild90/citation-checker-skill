@@ -48,6 +48,7 @@ function drawGallery() {
     const b = e.target.closest('.pc-btn');
     if (b) openScene(b.dataset.id, b);
   });
+  mountStage(grid);
   stripControls(grid);
   rovingTiles(grid);
   fitFacts(grid);
@@ -71,6 +72,47 @@ function drawGallery() {
   sync();
 }
 
+// The stage above the strip: one scene shown large, full width. Pointing at or focusing a card brings that scene onto the stage (a cross-fade between two
+// pictures; instant when motion is reduced), and its button plays it. It opens on the latest destructive test, Cosmos 1408. Every word on it is the card's own.
+const STAGE_FIRST = 'cosmos1408';
+function mountStage(grid) {
+  const stage = document.getElementById('sceneStage');
+  if (!stage) return;
+  const imgs = [...stage.querySelectorAll('.ss-img')],
+    year = document.getElementById('ssYear'),
+    title = document.getElementById('ssTitle'),
+    fact = document.getElementById('ssFact'),
+    play = document.getElementById('ssPlay');
+  let current = null,
+    front = 0;
+  const show = (id) => {
+    const s = STRIP.find((x) => x.id === id);
+    if (!s || id === current) return;
+    current = id;
+    const next = imgs[1 - front];
+    next.src = posterURL(id);
+    const swap = () => {
+      next.classList.add('on');
+      imgs[front].classList.remove('on');
+      front = 1 - front;
+    };
+    if (REDUCED || !next.decode) swap();
+    else next.decode().then(swap, swap);
+    year.textContent = yearOf(s);
+    title.textContent = nameOf(s);
+    fact.textContent = FACTS[id] || '';
+    play.setAttribute('aria-label', `Play the scene: ${nameOf(s)}`);
+  };
+  show(STRIP.some((s) => s.id === STAGE_FIRST) ? STAGE_FIRST : STRIP.at(-1).id);
+  const pick = (e) => {
+    const b = e.target.closest?.('.pc-btn');
+    if (b) show(b.dataset.id);
+  };
+  grid.addEventListener('pointerover', pick);
+  grid.addEventListener('focusin', pick);
+  play.addEventListener('click', () => current && openScene(current, play));
+}
+
 // Rewards, in memory only (see rewards.js): a scene watched whose weapon has a pair draws that pair on the hero's resting picture; the third and the seventh scene seen
 // each draw one more. Closing a scene never moves the page: the link is already drawn, so when most of the hero is on screen it pulses where it is, and otherwise a small
 // note near the strip says "1 new link on the hero picture" and its "Show me" button (the reader's own click) scrolls up and pulses it.
@@ -83,14 +125,14 @@ function milestone() {
   if (given < MILES.length && n >= MILES[given]) earn('seen' + MILES[given++]);
 }
 // The one-line rule near each counter: how more links get drawn, or that the picture has shown every link it can.
-const RULE = () => (revealedCount() >= revealCapacity() && revealCapacity() ? 'Every link this picture can draw is on it.' : 'Watch scenes or answer the quiz to draw more links.');
+const RULE = () => (revealedCount() >= revealCapacity() && revealCapacity() ? 'Every link this picture can draw is on it.' : 'Watch more scenes to draw more links.');
 document.addEventListener('cs:opening', () => (inScene = true));
 document.addEventListener('cs:reward', (e) => inScene && e.detail && (toShow = e.detail.key));
 document.addEventListener('cs:closed', (e) => {
   inScene = false;
   const k = toShow;
   toShow = null;
-  // A close that is the first half of a jump elsewhere (a chart, the timeline, the quiz) leaves the page where the jump puts it: the link is already drawn, and the
+  // A close that is the first half of a jump elsewhere (a chart, the timeline) leaves the page where the jump puts it: the link is already drawn, and the
   // hero's own note names it for when the reader comes back (the draw-in of all the pairs waits for the next ordinary close).
   if (e.detail?.nav) return;
   if (pending) {

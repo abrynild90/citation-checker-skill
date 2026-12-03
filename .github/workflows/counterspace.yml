@@ -6,8 +6,8 @@ on:
     paths: ['counterspace/**', '.github/workflows/counterspace.yml']
 jobs:
   website:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -32,7 +32,7 @@ jobs:
         working-directory: counterspace/tools
 
   copy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
@@ -49,7 +49,7 @@ jobs:
         working-directory: counterspace
 
   mobile:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
       fail-fast: false

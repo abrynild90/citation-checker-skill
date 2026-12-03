@@ -135,8 +135,8 @@ try {
       await page.locator('#sceneStepChoose').selectOption('1');
       assert.equal(await page.locator('#sceneStepsBox').isVisible(), true);
       await page.locator('#scClose').click();
-      await page.locator('.reading-nav select').selectOption('quizBand');
-      assert.equal(await page.evaluate(() => document.activeElement.id), 'quizBand');
+      await page.locator('.reading-nav select').selectOption('sources');
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'sources');
       assert.equal(await page.locator('.reading-nav').isVisible(), true);
     }
     for (const k of ['A', 'B', 'C', 'R', 'L', 'legal']) {
