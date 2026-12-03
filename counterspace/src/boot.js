@@ -123,7 +123,8 @@ const putHashBack = () => {
 };
 const hashId = () => fragmentId(pendingHash());
 let moved = false;
-['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => addEventListener(t, () => (moved = true), { once: true, passive: true }));
+// kept on, not once: a hashchange clears the flag, and the reader's next touch must be able to set it again
+['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => addEventListener(t, () => (moved = true), { passive: true }));
 addEventListener('hashchange', () => ((moved = false), (window.__hash0 = null)));
 
 // A link to something inside a closed disclosure opens it first (a chart's "How we classified these" points into the sources section, for one).
@@ -181,6 +182,9 @@ function jumpToHash(again) {
   const r = t.getBoundingClientRect();
   if (!r.width && !r.height) return;
   if (again) {
+    // A look after the landing never pulls the reader back from somewhere else: once the page stands far from where the landing left it (a link to the top,
+    // the scrollbar, a script), the place is theirs, not the address's.
+    if (landed && Math.abs(scrollY - landed.y) > innerHeight / 2) return;
     // A look after the landing corrects a landing that something moved (the place has moved on the page) and one that the room kept above it has since changed (a card row
     // or the pinned strip measured a little late): the target should stand exactly where a jump to it puts it now. A place the page is too short to reach stays.
     const css = getComputedStyle(t),
@@ -190,7 +194,7 @@ function jumpToHash(again) {
   }
   t.scrollIntoView({ block: 'start', behavior: 'auto' });
   hooks.legalScroll?.();
-  landed = { id, top: t.getBoundingClientRect().top };
+  landed = { id, top: t.getBoundingClientRect().top, y: scrollY };
 }
 addEventListener('hashchange', () => {
   const id = hashId();
