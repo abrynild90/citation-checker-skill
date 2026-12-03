@@ -29,6 +29,21 @@ A reviewer scoring from screenshots and by clicking around gives 97 or more only
    clips. Touch targets are comfortable. Reduced motion is respected.
 7. **The words are plain.** No software jargon, no internal vocabulary, no stock phrases. See section 3.
 
+## 1a. December 2026 direction: presentation first, immersive
+
+Confirmed by the product owner: the page is now about presentation and immersion, not teaching. Where this section conflicts with older lines in this guide
+(the quiz, worked examples, long explanatory ledes), this section wins.
+
+- No quiz. The "Test yourself" band, its rewards, its rail entry and its links are gone.
+- No lengthy teaching text. Each chapter has its title and one short line; keys, data tables, downloads and sources stay one fold away. The legal cautions
+  in PRODUCT.md still hold wherever their subject appears ("order in time, not cause"; expert manuals marked as not binding; earlier decades reconstructed).
+- One deep-space backdrop behind the whole page in the dark theme (`src/sky.js`, `src/styles/immersive.css`): two tileable star layers that drift at
+  different rates as the page scrolls (transform only; still when motion is reduced). The light page hides it and keeps opaque bands.
+- The scene stage: one 3D scene shown full width above the strip, on 1920 px posters, opening on Cosmos 1408. Pointing at or focusing a card brings that
+  scene onto the stage; its button plays it.
+- Chapter titles open at display size (36 to 64 px). In "What the pattern shows" the large sentence is the visible opener; the chapter name stays in the
+  outline, the rail and for screen readers.
+
 ## 1b. Impeccable rules (the design skill the product owner asked us to follow)
 
 Source: impeccable.style (skill files `SKILL.md`, `reference/craft-floor.md` and the command references). The detector (`impeccable detect`) applies 61 rules to the built page; it is

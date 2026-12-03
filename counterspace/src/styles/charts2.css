@@ -112,57 +112,6 @@
 .ckey .ck{display:inline-flex;align-items:center;gap:6px}
 .ckey i{display:inline-block;width:10px;height:10px;border-radius:50%}
 
-/* "Test yourself: which came first?": its own band after "What the pattern shows". Four cards, a pick commits (the pair locks), the verdict and the real gap are shown
-   in words and in a tick or a cross (never colour alone), and a small tally counts. */
-.quiz-band{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:var(--chapter-gap) 0 var(--s-7);scroll-margin-top:16px;overflow-x:clip} /* the ring that ends the perfect-score line grows past the tick; on a narrow window it must not leave the page wider than the window */
-.quiz-head{margin-bottom:var(--s-4)}
-.quiz{margin:0}
-/* Four cards, two by two from 900 px (one column below). Each holds the room its answer will take (the slot below), and the two cards of a row share one height,
-   so answering moves nothing: not the neighbour, not the next row, not the score. */
-.q-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4);align-items:stretch}
-@media (min-width:900px){.q-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4) var(--s-5)}}
-.q{display:flex;flex-direction:column;gap:var(--s-1);padding:var(--s-4) var(--s-5) var(--s-5);border:var(--card-bw) solid var(--line);border-radius:var(--r-2);background:var(--surface);box-shadow:var(--card-shadow)}
-@media (max-width:519px){.q{padding:var(--s-4)}}
-.q-ask{margin:0;font:500 clamp(19px,1.6vw,21px)/1.3 var(--serif);text-wrap:pretty;min-height:var(--ask-h,0)}
-.q-hint{margin:0 0 var(--s-2);font:600 13px/1.3 var(--sans);color:var(--muted)}
-/* the two options side by side when the card has room for both, one above the other in a narrow card */
-.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:var(--s-2)}
-.q-opt{appearance:none;display:flex;align-items:center;gap:var(--s-2);min-height:56px;padding:var(--s-2) var(--s-3);border:1px solid var(--line-strong);border-radius:var(--r-2);background:var(--surface-2);box-shadow:var(--card-shadow);color:var(--text);font:500 15px/1.35 var(--sans);text-align:left;cursor:pointer;transition:background var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease),opacity var(--dur-2) var(--ease),transform var(--dur-1) var(--ease)}
-.q-opt:hover:not(:disabled){border-color:var(--accent);background:var(--surface-3)}
-.q-opt:active:not(:disabled){transform:scale(.99)}
-.q-opt:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.q-opt:disabled{cursor:default;color:var(--text)}
-.q-mark{flex:none;display:grid;place-items:center;box-sizing:border-box;width:22px;height:22px;overflow:hidden;border-radius:50%;border:1.5px solid var(--faint);transition:background-color var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease)} /* a hollow circle until the answer is in: the mark has its room from the start, so the option's text never rewraps when it fills */
-.q-mark .ico{grid-area:1/1;width:16px;height:16px;display:none}
-.q.done .q-opt.right .q-mark,.q.done .q-opt.wrong .q-mark{border-color:transparent}
-.q-opt.right .q-mark{background:var(--accent);color:var(--bg)}
-.q-opt.right .q-yes{display:block}
-.q-opt.wrong .q-mark{background:var(--warn);color:var(--bg)}
-.q-opt.wrong .q-no{display:block}
-.q-opt.right{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
-.q-opt.wrong{border-style:dashed;border-color:var(--warn);box-shadow:inset 0 0 0 1px var(--warn)}
-.q.done .q-opt:not(.right):not(.wrong){opacity:.62}
-.q-out{margin:0;font:400 15px/1.55 var(--sans);color:var(--muted)}
-.q-out p{margin:0}
-.q-out b{font-weight:600;color:var(--text)}
-.q-out .q-verdict{font:600 17px/1.3 var(--serif);text-wrap:balance}
-.q-verdict.yes{color:var(--accent)}
-.q-verdict.no{color:var(--warn)}
-.q-gap{margin:0 2px}
-.q-foot{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--s-3) var(--s-4);margin-top:var(--s-5);padding-top:var(--s-4);border-top:1px solid var(--line)}
-.q-foot>.q-again[hidden]{display:inline-flex!important;visibility:hidden} /* "Try again" keeps its place before the first answer, so the first answer does not reflow the row */
-@media (max-width:639px){.q-foot>.q-sum{flex:0 0 100%}} /* on a phone the score has a line of its own, so a shorter score never pulls a button up beside it */
-.q-tally{margin:0 auto 0 0;font:600 17px/1.4 var(--serif);color:var(--text)}
-.q-tally:not(.done){font:400 15px/1.5 var(--sans);color:var(--muted)}
-.q-sum{margin:0 auto 0 0;max-width:var(--measure)}
-.q-sum .q-tally{margin:0}
-.q-pattern{margin:var(--s-1) 0 0;font:400 15px/1.5 var(--sans);color:var(--text);animation:q-rise 320ms var(--ease) both}
-@keyframes q-rise{from{opacity:0;transform:translateY(6px)}}
-@media (prefers-reduced-motion:reduce){.q-pattern{animation:none}}
-.q-foot .btn .ico{margin-inline:0 6px}
-.q-foot .btn:last-child .ico{margin:0 0 0 6px}
-@media (prefers-reduced-motion:reduce){.q-opt,.q-mark{transition:none}}
-
 /* One plain sentence above each chart: what to notice before looking. A short neutral rule above it marks it as the point of the chart (amber stays the law's colour). */
 .takeaway{position:relative;max-width:62ch;margin:var(--s-4) 0 var(--s-4);padding-top:var(--s-3);font:500 clamp(19px,1.7vw,22px)/1.4 var(--serif);color:var(--text);text-wrap:pretty}
 .takeaway::before{content:"";position:absolute;left:0;top:0;width:32px;height:1px;background:var(--line-strong)}
@@ -189,106 +138,10 @@ details.about>.b-read b,details.about>.words-line b{color:var(--text)}
 #chartC .callout-row>#quoteC{margin:0} /* the two notes share one top edge */
 @media (min-width:1100px){#chartC .callout-row{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch}}
 
-/* after a wrong answer: the scene that shows the event, as a plain button ("Watch the scene", then "Watched") with the scene's name beside it */
-.q-watch{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-1) var(--s-3);margin-top:var(--s-2);color:var(--text)}
-.q-go{gap:var(--s-2)}
-.q-go .ico{width:14px;height:14px;margin:0}
-.q-go.seen{color:var(--muted)}
-.q-go.seen .ico{stroke:var(--accent);fill:none;stroke-width:2.4}
-.q-go-name{font:500 14px/1.4 var(--sans);color:var(--muted)}
-@media (pointer:coarse){.q-go{--h:44px}}
-
-/* The answer comes in where it stands, under the options: a short fade and a 4 px rise that the reader's own choice sets off (no height is animated). The live
-   region is in the card from the start, empty until then, so the answer is read out. Its room is held by the invisible copy under it (.q-ghost, quiz.js); until
-   the answer is in, that room shows a faint outline of the pair-line the answer draws, and one quiet line. */
-.q-slot{flex:1 1 auto;display:grid;margin-top:var(--s-3)}
-.q-slot>*{grid-area:1/1;min-width:0}
-.q-slot>.q-out{align-self:start}
-.q-ghost{visibility:hidden;pointer-events:none}
-.q-wait{align-self:center;display:grid;justify-items:center;gap:var(--s-2);margin:0;padding:var(--s-3) 0;font:400 14px/1.45 var(--sans);color:var(--faint);text-align:center}
-.qw-track{position:relative;display:flex;align-items:center;justify-content:space-between;width:min(240px,70%);height:20px}
-.qw-track::before{content:"";position:absolute;left:10px;right:6px;top:50%;border-top:1.4px dashed var(--line-strong)}
-.qw-dot{position:relative;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line-strong)}
-.qw-tick{position:relative;width:3px;height:18px;border-radius:2px;background:var(--line-strong)}
-.q.done .q-wait{display:none}
-.q-out:not(:empty):not(.q-ghost){animation:q-in 200ms var(--ease) both}
-@keyframes q-in{from{opacity:0;transform:translateY(4px)}}
-@media (prefers-reduced-motion:reduce){.q-out:not(:empty){animation:none}}
-
-/* The little pair-line inside an answered card: the hero's drawing in miniature (a dot for the weapon, a tick for the law, a dashed gap with the time on it),
-   drawn in when the answer is given. The earlier of the two stands on the left. */
-.q-line{display:grid;gap:var(--s-3);margin:var(--s-1) 0 var(--s-1)}
-.ql{display:grid;gap:4px}
-.ql-cap{font:600 12.5px/1.3 var(--sans);color:var(--muted)}
-.ql-track{position:relative;display:flex;align-items:center;justify-content:space-between;width:calc(var(--k,1) * 100%);height:26px}
-.ql-end{position:relative;z-index:1;flex:none;display:block}
-.ql-dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--surface),0 0 0 4px var(--accent-soft)}
-.ql-tick{width:3px;height:24px;border-radius:2px;background:var(--accent-2);transform-origin:50% 100%}
-.ql-gap{position:absolute;left:8px;right:4px;top:0;bottom:0}
-.ql-gap::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1.6px dashed var(--muted)}
-.ql-pill{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:1px 10px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--text);font:600 12.5px/1.6 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
-.ql-years{display:flex;justify-content:space-between;width:calc(var(--k,1) * 100%);font:500 12.5px/1.2 var(--sans);color:var(--faint);font-variant-numeric:tabular-nums}
-.q.done .ql-dot{animation:ql-pop 360ms var(--ease) both}
-.q.done .ql-gap::before{animation:ql-draw 720ms var(--ease) 140ms both}
-.q.done .ql-pill{animation:ql-fade 320ms var(--ease) 640ms both}
-.q.done .ql-tick{animation:ql-rise 380ms var(--ease) 760ms both}
-.q.done .ql-years{animation:ql-fade 360ms var(--ease) 700ms both}
-.q.done .ql-end:first-child.ql-tick{animation-delay:0ms}
-.q.done .ql-end:last-child.ql-dot{animation-delay:760ms}
-@keyframes ql-pop{from{transform:scale(0)}}
-@keyframes ql-draw{from{clip-path:inset(-4px 100% -4px 0)}to{clip-path:inset(-4px 0 -4px 0)}}
-@keyframes ql-fade{from{opacity:0}}
-@keyframes ql-rise{from{transform:scaleY(0)}}
-@media (prefers-reduced-motion:reduce){.q.done :is(.ql-dot,.ql-pill,.ql-tick,.ql-years),.q.done .ql-gap::before{animation:none}}
-
-/* The flourish at three or four right: one dot under each card (filled when called, a dashed ring when missed) joined by a dashed line that draws across, ending
-   in a tick, the same drawing as a link in the hero. */
-.q-trail{position:relative;height:44px;margin-top:var(--s-4)}
-.q-trail[hidden]{display:none}
-.qt-line{position:absolute;left:calc(12.5% - 6px);right:0;top:50%;border-top:1.6px dashed var(--muted);animation:qt-draw 1300ms var(--ease) 100ms both}
-.qt-dot{position:absolute;left:var(--p);top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--accent-soft);animation:qt-pop 420ms var(--ease) calc(120ms + var(--i) * 300ms) both}
-.qt-dot.miss{background:var(--bg);border:2px dashed var(--warn);box-shadow:0 0 0 3px var(--bg)}
-.qt-tick{position:absolute;right:0;top:4px;bottom:4px;width:4px;margin-right:1px;border-radius:2px;background:var(--accent-2);transform-origin:50% 100%;animation:qt-rise 460ms var(--ease) 1350ms both}
-.q-trail.perfect .qt-tick::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid var(--accent-2);border-radius:50%;opacity:0;animation:qt-ring 900ms var(--ease) 1800ms both}
-@keyframes qt-draw{from{clip-path:inset(-6px 100% -6px 0)}to{clip-path:inset(-6px 0 -6px 0)}}
-@keyframes qt-pop{from{transform:scale(0)}}
-@keyframes qt-rise{from{transform:scaleY(0)}}
-@keyframes qt-ring{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(2.6)}}
-@media (prefers-reduced-motion:reduce){.qt-line,.qt-dot,.qt-tick,.q-trail.perfect .qt-tick::after{animation:none}}
-.q-reward{margin:var(--s-2) 0 0;font:500 15px/1.5 var(--sans);color:var(--text);animation:q-rise 320ms var(--ease) 1500ms both}
-.q-reward[hidden]{display:none}
-@media (prefers-reduced-motion:reduce){.q-reward{animation:none}}
-.q-foot .btn .ico.up{margin:0 6px 0 0}
-
 /* a name that would touch another mark or name stays out of sight until its mark is pointed at or focused */
 :is(#chartR) svg.k2 .dlabel.dl-hid{opacity:0;transition:opacity 120ms var(--ease)}
 :is(#chartR) svg.k2 .dlabel.dl-hid.dl-show{opacity:1}
 @media (prefers-reduced-motion:reduce){:is(#chartR) svg.k2 .dlabel.dl-hid{transition:none}}
-
-/* Cards side by side give every title the height of the tallest title in their row (measured in quiz.js, so it follows the real text, the width and the font), so
-   the options start level. */
-/* the live region stays rendered while it is empty (no height, no gap), so a screen reader is already listening to it when the answer arrives */
-.q-body{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
-.q-out{display:flex;flex-direction:column;gap:var(--s-2)}
-.q-out>*{margin:0}
-/* "Why this answer?" and the scene to watch share one row, so the room an answer holds stays short; an opened explanation takes the full width */
-.q-more{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-5);margin-top:var(--s-1)}
-.q-more>.q-explanation{margin:0}
-.q-more>.q-explanation[open]{flex-basis:100%}
-.q-more>.q-watch{margin:0}
-.q.done .q-hint{color:var(--muted)}
-@media (min-width:1100px){
-  :is(.q.done .q-out,.q-ghost){font-size:14.5px;line-height:1.5}
-  :is(.q.done .q-out,.q-ghost) .q-verdict{font-size:16.5px}
-  :is(.q.done,.q-ghost) .q-line{gap:var(--s-2)}
-  .q-foot{margin-top:var(--s-4)}
-  .q-sum{flex:1 1 0;min-width:420px;max-width:80ch}
-  .q-trail{height:36px;margin-top:var(--s-3)}
-}
-
-/* the beads between the dots: static when motion is reduced */
-.qt-bead{position:absolute;left:var(--p);top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--accent);opacity:.7;animation:qt-pop 300ms var(--ease) calc(240ms + var(--i) * 95ms) both}
-@media (prefers-reduced-motion:reduce){.qt-bead{animation:none}}
 
 /* The jamming chart's year note is the description of its year control (aria-describedby): one small line beside the two buttons, not a paragraph of its own */
 #chartC .tools p.seg-note{flex:1 1 0;min-width:min(100%,280px);font-size:13px;line-height:1.4}

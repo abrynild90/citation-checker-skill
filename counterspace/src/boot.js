@@ -20,13 +20,13 @@ import { exportSVG } from './export.js';
 import { audit } from './audit.js';
 import { mountDiscover } from './discover.js';
 import { mountReading } from './reading.js';
-import { mountQuiz } from './quiz.js';
 import { fillTakeaways } from './takeaways.js';
 import { mountScrub } from './scrub.js';
 import { mountExplore, revealIn, showTab } from './explore.js';
 // Imports: the names this module uses from other modules (tools/build_page.py bundles src/boot.js as a module graph).
 import { probeBand } from './charts/legal.js';
 import { fontsReady } from './fonts.js';
+import { mountSky } from './sky.js';
 // ---------------------------------------------------------------- page shell: theme, downloads switch, chapter rail, segmented controls
 // Theme button: its icon comes from CSS; here it is named for what a press will do, and renamed when the theme changes.
 const root = document.documentElement,
@@ -69,7 +69,7 @@ nameThemeButton();
 {
   const rail = document.getElementById('rail'),
     links = [...rail.querySelectorAll('a')],
-    starts = ['scenes', 'timeline', 'pattern', 'explore', 'quizBand', 'sources'].map((id) => document.getElementById(id)),
+    starts = ['scenes', 'timeline', 'pattern', 'explore', 'sources'].map((id) => document.getElementById(id)),
     hero = document.getElementById('top');
   const mark = () => {
     const line = innerHeight * 0.4,
@@ -295,8 +295,8 @@ fontsReady.then(() => {
 });
 // The hero picture is drawn from the page's own data and the embedded Earth image; no 3D library is involved.
 mountHero(fontsReady, { openScene, showLaw: (id, kb) => hooks.showLaw?.(id, kb) });
+mountSky();
 mountDiscover();
-mountQuiz();
 fillTakeaways();
 mountScrub();
 mountExplore();

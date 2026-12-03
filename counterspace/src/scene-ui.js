@@ -902,7 +902,7 @@ function setInert(on) {
 }
 
 // ---------------------------------------------------------------- close
-// `nav` is true when the close is the first half of a jump somewhere else on the page (a chart, the timeline, the quiz, the top): the page must then stay where
+// `nav` is true when the close is the first half of a jump somewhere else on the page (a chart, the timeline, the top): the page must then stay where
 // that jump puts it, so the close does not bring the hero back into view (the new link waits there for the reader's return).
 export function closeScene(nav) {
   sheet.hidden = true;
@@ -2345,7 +2345,6 @@ recapEl.addEventListener('click', (e) => {
   if (b) return openScene(b.dataset.id);
   if (e.target.closest('#svRecapAgain')) return startTour();
   if (e.target.closest('#svRecapClose')) return closeScene();
-  if (e.target.closest('#svRecapQuiz')) return closeScene(true); // the link then scrolls to the quiz
   if (e.target.closest('#svRecapTop')) {
     e.preventDefault();
     closeScene(true);
